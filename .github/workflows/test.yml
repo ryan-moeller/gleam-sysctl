@@ -1,0 +1,24 @@
+name: test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        uses: vmactions/freebsd-vm@v1
+        with:
+          prepare: |
+            pkg install -y gleam erlang-runtime29 llvm23 mold
+          run: |
+            export PATH=$PATH:/usr/local/lib/erlang29/bin
+            make -j2
+            gleam deps download
+            gleam test
+            gleam format --check src test

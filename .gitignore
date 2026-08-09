@@ -1,0 +1,11 @@
+*.beam
+*.ez
+*.o
+/build
+erl_crash.dump
+generator.c
+src/sysctl/constants.gleam
+gen
+generator
+.cache/
+priv/
