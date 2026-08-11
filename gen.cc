@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Ryan Moeller
+ * SPDX-License-Identifier: BSD-2-Clause
+ */
+
 #include <clang/Frontend/CompilerInstance.h>
 #include <clang/Frontend/FrontendActions.h>
 #include <clang/Lex/PPCallbacks.h>
